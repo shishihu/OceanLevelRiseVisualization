@@ -10,6 +10,8 @@
     background-position: center;
     background-size: cover;
     background-image: url(/assets/ocean.jpg);
+    background-color: rgba(255,255,255,0.4);
+    background-blend-mode: lighten;
 }
 .side-nav{
     width: 110px; 
@@ -55,5 +57,5 @@ ul li a img{
 .body {
     text-align: center;
     place-items: center;
-    color: rgb(219, 103, 14);
+    color: rgb(224, 35, 48);
 }
