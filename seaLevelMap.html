@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sea Level Explorer</title>
+
+  <link rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <!---css stuff-->
+  <style> 
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }
+    #controls {
+      padding: 14px;
+      background: #f5f5f5;
+    }
+    #sea-level {
+      width: min(400px, 80vw);
+      display: block;
+      margin-top: 10px;
+    }
+    #map {
+      height: 78vh;
+    }
+    .note {
+      font-size: 13px;
+      color: #555;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="controls">
+    <label for="sea-level">
+      Water elevation: <strong id="level-label">0 m</strong>
+    </label>
+    <!---slider stuff-->
+    <input id="sea-level" 
+           type="range"
+           min="0"
+           max="2000"
+           step="1"
+           value="0">
+
+    <p class="note">
+      Blue indicates terrain at or below the selected elevation.
+      This is an elevation comparison, not a coastal flood prediction.
+      Zoom in to examine coasts.
+    </p>
+
+    <span id="status" role="status"></span>
+  </div>
+
+  <div id="map"></div>
+<!---Supplies interaction ability with map-->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script> 
+  <script> //In house script for everything
+//Leaflet used to display world map, with zoom and navigation funcitonality. Code downloads elevation tiles, encodes with colors, 
+//converts colors into height in meters. heights are compared with slider values, colored if value is below. This comparison
+//needs to be repeated every time the slider moves (slow)
+
+
+    const map = L.map("map").setView([20, 0], 2); //default view of latitude 20, longitude 0, initial zoom of 2
+    
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",   //Supplies map imagery, using tiles
+      {
+        maxZoom: 25,
+        attribution: '&copy; OpenStreetMap contributors'
+      }
+    ).addTo(map); 
+
+    let seaLevel = 0; 
+
+    // Keep only the elevation tiles currently retained by Leaflet.
+    const loadedTiles = new Set(); //slider can repaint without downloading elevation data again
+
+    function paintTile(tile) { //redraws one elevation tile using the current sea level. Each tile is a canvas, so we check its elevation
+        //and apply color when needed. 
+      const context = tile.getContext("2d");
+      const output = context.createImageData(256, 256); //create empty 256x256 image for coloring
+      const elevations = tile.elevations; 
+
+      for (let pixel = 0; pixel < elevations.length; pixel++) {
+        const index = pixel * 4; //loops through every elevation sample
+        if (elevations[pixel] <= seaLevel) { //colors the pixel based on rgba, sealevel decided by slider 
+          output.data[index] = 0;     
+          output.data[index + 1] = 120; 
+          output.data[index + 2] = 255; 
+          output.data[index + 3] = 150; 
+        }// Other pixels remain transparent.
+      }
+
+      context.putImageData(output, 0, 0);
+    }
+
+    const ElevationOverlay = L.GridLayer.extend({ //custom leaflet layer
+      createTile: function(coords, done) { //done refers to what the function sends when its finished. 
+        const tile = document.createElement("canvas");  //document refers to the HTML webpage loaded in the browser. 
+        tile.width = 256;
+        tile.height = 256;
+        const image = new Image();
+
+        image.crossOrigin = "anonymous";// Required to read pixels from a remote image.
+
+
+
+
+        image.onload = function() { //runs once elevation is finished downloading
+          try {
+            const context = tile.getContext("2d", {
+              willReadFrequently: true
+            });
+
+            context.drawImage(image, 0, 0);
+            const pixels = context.getImageData(0, 0, 256, 256).data;//numerical elevation data is stored as colors, this part is not meant to be displayed
+            tile.elevations = new Float32Array(256 * 256); 
+
+            for (let pixel = 0; pixel < tile.elevations.length; pixel++) {
+              const index = pixel * 4;
+              const red = pixels[index];
+              const green = pixels[index + 1];
+              const blue = pixels[index + 2];
+              // Decode Terrarium RGB values into elevation in meters. We do this so recoloring doesn't destroy elevation data. 
+              tile.elevations[pixel] = red * 256 + green + blue / 256 - 32768;
+            }
+
+            if (!tile.discarded) {
+              loadedTiles.add(tile);
+              paintTile(tile);
+            } //if tile is still needed, add to collection and paint overlay. 
+
+            done(null, tile); //finished
+          } catch (error) {
+            done(error, tile);
+          }
+        };
+
+        image.onerror = function() {
+          done(new Error("Elevation tile failed to load"), tile);
+        };
+            //the coordinates request the elevation tile covering same geographic area as corresponding map tile
+        image.src = ("https://s3.amazonaws.com/elevation-tiles-prod/terrarium/" + `${coords.z}/${coords.x}/${coords.y}.png`);
+        return tile;
+      }
+    });
+    //instance of custom layer
+    const elevationOverlay = new ElevationOverlay({
+      tileSize: 256,
+      maxZoom: 15,
+      attribution:
+        'Elevation: <a href="https://registry.opendata.aws/terrain-tiles/">' +
+        'Mapzen Terrain Tiles</a>'
+    });
+    //removes unused tile from collection
+    elevationOverlay.on("tileunload", function(event) {
+      event.tile.discarded = true;
+      loadedTiles.delete(event.tile);
+    });
+    //error message
+    elevationOverlay.on("tileerror", function() {
+      document.getElementById("status").textContent =
+        "Some elevation tiles could not load.";
+    });
+    //adds elevation overlay on base map
+    elevationOverlay.addTo(map);
+
+    const slider = document.getElementById("sea-level");
+    const label = document.getElementById("level-label");
+
+    let pendingFrame = null;
+    //slider colors tiles accordingly 
+    slider.addEventListener("input", function() {
+      seaLevel = Number(slider.value);
+      label.textContent = `${seaLevel} m`;
+
+      // Combine rapid slider events into one redraw per frame.
+      if (pendingFrame === null) {
+        pendingFrame = requestAnimationFrame(function() {
+          loadedTiles.forEach(paintTile);
+          pendingFrame = null;
+        });
+      }
+    });
+  </script>
+</body>
+</html>
