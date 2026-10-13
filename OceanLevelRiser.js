@@ -31,14 +31,14 @@ function paintTile(tile) {
 }
 
 const ElevationOverlay = L.GridLayer.extend({
-  createTile: function(coords, done) {
+  createTile: function (coords, done) {
     const tile = document.createElement("canvas");
     tile.width = 256;
     tile.height = 256;
     const image = new Image();
     image.crossOrigin = "anonymous";
 
-    image.onload = function() {
+    image.onload = function () {
       try {
         const context = tile.getContext("2d", {
           willReadFrequently: true
@@ -68,7 +68,7 @@ const ElevationOverlay = L.GridLayer.extend({
       }
     };
 
-    image.onerror = function() {
+    image.onerror = function () {
       done(new Error("Elevation tile failed to load"), tile);
     };
 
@@ -87,12 +87,12 @@ const elevationOverlay = new ElevationOverlay({
 });
 
 // Remove tiles that Leaflet no longer retains.
-elevationOverlay.on("tileunload", function(event) {
+elevationOverlay.on("tileunload", function (event) {
   event.tile.discarded = true;
   loadedTiles.delete(event.tile);
 });
 
-elevationOverlay.on("tileerror", function() {
+elevationOverlay.on("tileerror", function () {
   document.getElementById("status").textContent =
     "Some elevation tiles could not load.";
 });
@@ -103,13 +103,13 @@ const slider = document.getElementById("sea-level");
 const label = document.getElementById("level-label");
 let pendingFrame = null;
 
-slider.addEventListener("input", function() {
+slider.addEventListener("input", function () {
   seaLevel = Number(slider.value);
   label.textContent = `${seaLevel} m`;
 
   // Combine rapid slider events into one redraw per frame.
   if (pendingFrame === null) {
-    pendingFrame = requestAnimationFrame(function() {
+    pendingFrame = requestAnimationFrame(function () {
       loadedTiles.forEach(paintTile);
       pendingFrame = null;
     });

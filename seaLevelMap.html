@@ -5,35 +5,54 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sea Level Explorer</title>
+
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <link rel="stylesheet" href="styles.css">
-  <!-- Deferred scripts run in order after the HTML has been parsed. -->
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
-  <script src="OceanLevelRiser.js" defer></script>
+  <!---css stuff-->
+
 </head>
+
 <body>
   <div class="header">
-    <div class="side-nav">
-      <ul>
-        <li>
-          <a href="index.html" class="home"><img src="/assets/icons8-globe-50.png" alt="Home"><p>Home</p></a>
-        </li>
-        <li>
-          <a href="/seaLevelMap.html" class="sea_level_rise_viewer"><img src="/assets/map.png" alt="Sea Level Rise Viewer"><p>Sea Level Rise Viewer</p></a>
-        </li>
-      </ul>
+    <div class="navigation">
+      <div class="side-nav">
+        <ul>
+          <li>
+            <a href="index.html" class="home"><img src="/assets/icons8-globe-50.png">
+              <p>Home</p>
+            </a>
+          </li>
+          <li>
+            <a href="/seaLevelMap.html" class="sea_level_rise_viewer"><img src="/assets/map.png">
+              <p>Sea Level Rise Viewer</p>
+            </a>
+          </li>
+        </ul>
+      </div>
+      <!-- <div id="controls"> -->
+      <div class="controls">
+        <label for="sea-level">
+          Water elevation: <strong id="level-label">0 m</strong>
+        </label>
+        <!---slider stuff-->
+        <input id="sea-level" type="range" min="0" max="2000" step="1" value="0">
+
+        <p class="note">
+          Blue indicates terrain at or below the selected elevation.
+          This is an elevation comparison, not a coastal flood prediction.
+          Zoom in to examine coasts.
+        </p>
+
+        <span id="status" role="status"></span>
+      </div>
+      <!-- </div> -->
     </div>
-    <div id="controls">
-      <label for="sea-level">Water elevation: <strong id="level-label">0 m</strong></label>
-      <input id="sea-level" type="range" min="0" max="2000" step="1" value="0">
-      <p class="note">
-        Blue indicates terrain at or below the selected elevation.
-        This is an elevation comparison, not a coastal flood prediction.
-        Zoom in to examine coasts.
-      </p>
-      <span id="status" role="status"></span>
-    </div>
+
     <div id="map"></div>
+    <!---Supplies interaction ability with map-->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="OceanLevelRiser.js"></script>
   </div>
 </body>
+
 </html>
