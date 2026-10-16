@@ -3,6 +3,7 @@
 const map = L.map("map").setView([20, 0], 2);
 
 L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+  minZoom: 3,
   maxZoom: 25,
   attribution: '&copy; OpenStreetMap contributors'
 }).addTo(map);
@@ -99,11 +100,16 @@ elevationOverlay.on("tileerror", function () {
 
 elevationOverlay.addTo(map);
 
-const slider = document.getElementById("sea-level");
+
+const FFInput = document.getElementById("fossil-energy");
+const SEInput = document.getElementById("solar-energy");
+const WEInput = document.getElementById("wind-energy");
+const NEInput = document.getElementById("nuclear-energy");
 const label = document.getElementById("level-label");
 let pendingFrame = null;
 
-slider.addEventListener("input", function () {
+//slider is deprecated since we made it read from the 4 input fields
+/*slider.addEventListener("input", function () {
   seaLevel = Number(slider.value);
   label.textContent = `${seaLevel} m`;
 
@@ -114,4 +120,81 @@ slider.addEventListener("input", function () {
       pendingFrame = null;
     });
   }
-});
+});*/
+
+
+function calcTempIncreaseFactor(fossilEnergy, solarEnergy, windEnergy,nuclearEnergy) {
+  const actualTempIncreaseFactor = 4.5e-13;
+  const carbonPerFossil = 609;
+  const carbonPerSolar = 28.5;
+  const carbonPerWind = 9.7;
+  const carbonPerNuclear = 5.8;
+  const carbonIncrease = (carbonPerFossil * fossilEnergy) + (carbonPerSolar * solarEnergy) + (carbonPerWind * windEnergy) + (carbonPerNuclear * nuclearEnergy);
+  return carbonIncrease * actualTempIncreaseFactor;
+}
+
+function calculateSeaLevel(fossilEnergy, solarEnergy, windEnergy, nuclearEnergy) {
+  let startingTemp = 15.0;
+  const preIndustrialTemp = 13.5;
+
+  const tempIncreaseFactor = calcTempIncreaseFactor(fossilEnergy, solarEnergy, windEnergy, nuclearEnergy);
+  const seaIncreaseFactor = 3.4;
+  let seaLevelMillimeters = 240; //current increase in sea level rise since pre-industrial levels, in mm
+  const yearsUntil2100 = 74;
+
+  for (let year = 0; year < yearsUntil2100; year++) {
+    startingTemp += tempIncreaseFactor;
+    seaLevelMillimeters += (startingTemp - preIndustrialTemp) * seaIncreaseFactor;
+  }
+
+  return seaLevelMillimeters / 1000;
+}
+
+
+// Update the label and schedule a redraw of the map.
+function updateMapLevel(levelMeters) {
+  seaLevel = levelMeters;
+  label.textContent = `${seaLevel.toFixed(3)} m`;
+
+  if (pendingFrame === null) {
+    pendingFrame = requestAnimationFrame(function () {
+      loadedTiles.forEach(paintTile);
+      pendingFrame = null;
+    });
+  }
+}
+
+function updateEnergy() {
+  const fossilEnergy = FFInput.valueAsNumber;
+  const solarEnergy = SEInput.valueAsNumber;
+  const windEnergy = WEInput.valueAsNumber;
+  const nuclearEnergy = NEInput.valueAsNumber;
+
+  const values = [
+    fossilEnergy,
+    solarEnergy,
+    windEnergy,
+    nuclearEnergy
+  ];
+
+  if (values.some(value => !Number.isFinite(value) || value < 0)) {
+    return;
+  }
+
+  const calculatedLevel = calculateSeaLevel(
+    fossilEnergy,
+    solarEnergy,
+    windEnergy,
+    nuclearEnergy
+  );
+
+  updateMapLevel(calculatedLevel);
+}
+
+FFInput.addEventListener("input", updateEnergy);
+SEInput.addEventListener("input", updateEnergy);
+WEInput.addEventListener("input", updateEnergy);
+NEInput.addEventListener("input", updateEnergy);
+updateEnergy(); //need to do this at beginning
+
+
