@@ -7,35 +7,37 @@
   <title>Sea Level Explorer</title>
 
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="seaLevel.css">
   <!---css stuff-->
 
 </head>
 
 <body>
-  <div class="header">
-    <div class="navigation">
-      <div class="side-nav">
-        <ul>
-          <li>
-            <a href="index.html" class="home"><img src="assets/icons8-globe-50.png">
-              <p>Home</p>
-            </a>
-          </li>
-          <li>
-            <a href="seaLevelMap.html" class="sea_level_rise_viewer"><img src="assets/map.png">
-              <p>Sea Level Rise Viewer</p>
-            </a>
-          </li>
-        </ul>
-      </div>
-      <!-- <div id="controls"> -->
+  <div class="navigation">
+    <div class="side-nav">
+      <ul>
+        <li>
+          <a href="index.html" class="home">
+            <img src="assets/icons8-globe-50.png" alt="Home">
+            <p>Home</p>
+          </a>
+        </li>
+        <li>
+          <a href="seaLevelMap.html" class="sea_level_rise_viewer">
+            <img src="assets/map.png" alt="Sea Level Rise Viewer">
+            <p>Sea Level Rise Viewer</p>
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <main class="main-content">
       <div class="controls">
         <label for="sea-level">
-          Water elevation: <strong id="level-label">0 m</strong>
+          Projected Water Elevation by 2100: <strong id="level-label">0 m</strong>
         </label>
-        <!---slider stuff-->
-        <input id="sea-level" type="range" min="0" max="2000" step="1" value="0">
+
+        <!--<input id="sea-level" type="range" min="0" max="2000" step="1" value="0">-->
 
         <p class="note">
           Blue indicates terrain at or below the selected elevation.
@@ -45,14 +47,60 @@
 
         <span id="status" role="status"></span>
       </div>
-      <!-- </div> -->
-    </div>
 
-    <div id="map"></div>
-    <!---Supplies interaction ability with map-->
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-    <script src="OceanLevelRiser.js"></script>
+      <div id="map"></div>
+
+      <details class="bottom-panel">
+        <summary>Energy Production Settings</summary>
+
+        <div class="energy-inputs">
+          <label>
+            Fossil Fuel (GWh)
+            <input type="number" id="fossil-energy" min="0" step="any" value="2666032">
+          </label>
+
+          <label>
+            Solar (GWh)
+            <input type="number" id="solar-energy" min="0" step="any" value="2901234">
+          </label>
+
+          <label>
+            Wind (GWh)
+            <input type="number" id="wind-energy" min="0" step="any" value="1023481">
+          </label>
+
+          <label>
+            Nuclear (GWh)
+            <input type="number" id="nuclear-energy" min="0" step="any" value="126855">
+          </label>
+        </div>
+      </details>
+    </main>
   </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="OceanLevelRiser.js"></script>
 </body>
+<!--<details class="bottom-panel">
+    <summary>Energy Production Settings</summary>
+
+    <div class="energy-inputs">
+        <label>
+            Fossil Fuel (GWh) <input type="number" id="fossil-energy" min="0" step="any" value="2666032">
+        </label>
+
+        <label>
+            Solar (GWh) <input type="number" id="solar-energy" min="0" step="any" value="2901234">
+        </label>
+
+        <label>
+            Wind (GWh) <input type="number" id="wind-energy" min="0" step="any" value="1023481">
+        </label>
+
+        <label>
+            Nuclear (GWh) <input type="number" id="nuclear-energy" min="0" step="any" value="126855">
+        </label>
+    </div>
+</details> -->
 
 </html>
