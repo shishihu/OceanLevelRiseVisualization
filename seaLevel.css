@@ -63,7 +63,9 @@ ul li a img {
   flex-shrink: 0;
   background: rgba(192, 209, 234, 0.7);
 }
-
+.side-nav p {
+    font-size: small;
+}
 .side-nav:hover {
   width: 250px;
 }
