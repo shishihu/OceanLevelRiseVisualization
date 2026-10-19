@@ -15,16 +15,6 @@
     background-blend-mode: lighten;
 }
 
-.header-alt {
-    width: 100%;
-    height: 100vh;
-    background-position: center;
-    background-size: cover;
-    background-image: url(assets/OceanPicAlt.png);
-    background-color: rgba(255, 255, 255, 0.6);
-    background-blend-mode: lighten;
-}
-
 .side-nav {
     width: 110px;
     height: 100%;
@@ -89,7 +79,13 @@ ul li a img {
 }
 
 .body {
+    margin: 0;
     text-align: center;
     place-items: center;
     color: rgb(224, 35, 48);
+}
+
+.body2 {
+    margin-left: 150px;
+    display: block;
 }
