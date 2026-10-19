@@ -1,8 +1,8 @@
 const gases = [
   { key: "CO2", label: "CO₂", color: "#d94841" },
   { key: "GWP_100_AR5_CH4", label: "Methane (CH₄, AR5 GWP100)", color: "#3676b8" },
-  { key: "GWP_100_AR5_F-gases", label: "F-Gases", color: "#36b85d" },
-  { key: "GWP_100_AR5_N2O", label: "Nitrous Oxide", color: "#e28131" }
+  { key: "GWP_100_AR5_N2O", label: "Nitrous Oxide", color: "#e28131" },
+  { key: "GWP_100_AR5_F-gases", label: "F-Gases", color: "#36b85d" }
 ];
 
 const chart = d3.select("#my_dataviz");
@@ -147,7 +147,7 @@ d3.text("CSVFiles/2024GlobalEmissionsBySector.csv")
       .attr("x", margin.left + plotWidth / 2)
       .attr("y", height - 12)
       .attr("text-anchor", "middle")
-      .text("Reported value (dataset units)");
+      .text("Reported value (Mton CO2eq)");
   })
   .catch(function (error) {
     console.error("Could not load the greenhouse gas emissions data.", error);
