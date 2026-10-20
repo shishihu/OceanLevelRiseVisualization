@@ -5,7 +5,7 @@ body {
 
 .controls {
   padding: 20px;
-  background: #f5f5f5;
+  background-color: aliceblue;
 }
 
 
@@ -63,12 +63,15 @@ ul li a img {
   flex-shrink: 0;
   background: rgba(192, 209, 234, 0.7);
 }
+
 .side-nav p {
-    font-size: small;
+  font-size: small;
 }
+
 .side-nav:hover {
   width: 250px;
 }
+
 .side-nav:hover li p {
   display: block;
 }
@@ -84,10 +87,13 @@ ul li a img {
 .side-nav li p {
   margin: 0;
 }
+
 .main-content {
   flex: 1;
   min-width: 0;
+  background-color: aliceblue;
 }
+
 .body {
   text-align: center;
   place-items: center;
@@ -119,8 +125,9 @@ ul li a img {
   border: 1px solid #aaa;
   border-radius: 4px;
 }
+
 .bottom-panel {
-  background: #f5f5f5;
+  background-color: aliceblue;
   border-top: 2px solid #abc0dc;
 }
 
@@ -136,6 +143,7 @@ ul li a img {
   gap: 20px;
   padding: 10px 24px 24px;
 }
+
 /* Arrange inputs into two columns on smaller screens. */
 @media (max-width: 700px) {
   .energy-inputs {
