@@ -8,7 +8,7 @@ const gases = [
 const chart = d3.select("#my_dataviz");
 const status = d3.select("#chart-status");
 
-d3.text("CSVFiles/2024GlobalEmissionsBySector.csv")
+d3.text("CSVFiles/2025GlobalEmissionsBySector.csv")
   .then(function (csvText) {
     const rows = d3.csvParseRows(csvText);
     const valuesBySector = new Map();
