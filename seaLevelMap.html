@@ -35,11 +35,6 @@
           </a>
         </li>
         <li>
-          <a href="viz2.html" class="viz2"><img src="assets/Area-Chart.png" title="area chart icon">
-            <p>Visualization 2</p>
-          </a>
-        </li>
-        <li>
           <a href="bibliography.html" class="bibliography_page">
             <img src="assets/free-opened-book-icon-3163-thumb.png" alt="Bibliography">
             <p>Bibliography</p>
@@ -49,19 +44,19 @@
 
     <main class="main-content">
       <div class="controls">
-        <label="sea-level">
+        <label for="sea-level">
           Projected Water Elevation by 2100: <strong id="level-label">0 m</strong>
-          </label>
+        </label>
 
-          <!--<input id="sea-level" type="range" min="0" max="2000" step="1" value="0">-->
+        <!--<input id="sea-level" type="range" min="0" max="2000" step="1" value="0">-->
 
-          <p class="note">
-            Blue indicates terrain at or below the selected elevation.
-            This is an elevation comparison, not a coastal flood prediction.
-            Zoom in to examine coasts.
-          </p>
+        <p class="note">
+          Blue indicates terrain at or below the selected elevation.
+          This is an elevation comparison, not a coastal flood prediction.
+          Zoom in to examine coasts.
+        </p>
 
-          <span id="status" role="status"></span>
+        <span id="status" role="status"></span>
       </div>
 
       <div id="map"></div>
