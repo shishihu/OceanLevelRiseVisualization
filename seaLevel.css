@@ -150,3 +150,29 @@ ul li a img {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+.map-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.map-tabs button {
+  padding: 10px 16px;
+  border: 1px solid #abc0dc;
+  border-radius: 6px;
+  background: white;
+  color: #222;
+  cursor: pointer;
+}
+
+.map-tabs button[aria-pressed="true"] {
+  background: #1769aa;
+  border-color: #1769aa;
+  color: white;
+}
+
+.map-tabs button:focus-visible {
+  outline: 3px solid #222;
+  outline-offset: 2px;
+}

@@ -108,6 +108,37 @@ const NEInput = document.getElementById("nuclear-energy");
 const label = document.getElementById("level-label");
 let pendingFrame = null;
 
+//2nd map values
+const userLevelTab = document.getElementById("user-level-tab");
+const constantLevelTab = document.getElementById("constant-level-tab");
+
+//const referenceLevelMeters = 1.0; // Placeholder reference value in meters. Change this when additional data has been found.
+const referenceLevelMeters = calculateSeaLevel(19782427.5, 13188285, 13188285, 6594142.5) //some explanation for this number done in stuff document
+let selectedLevelSource = "user";
+let userLevelMeters = 0;
+
+// Display the value associated with the selected button.
+function displaySelectedLevel() {
+  const level = selectedLevelSource === "user" ? userLevelMeters : referenceLevelMeters;
+  updateMapLevel(level);
+}
+
+function selectLevelSource(source) {
+  selectedLevelSource = source;
+
+  userLevelTab.setAttribute("aria-pressed", String(source === "user"));
+  constantLevelTab.setAttribute("aria-pressed", String(source === "reference"));
+
+  displaySelectedLevel();
+}
+
+userLevelTab.addEventListener("click", function () {
+  selectLevelSource("user");
+});
+
+constantLevelTab.addEventListener("click", function () {
+  selectLevelSource("reference");
+});
 //slider is deprecated since we made it read from the 4 input fields
 /*slider.addEventListener("input", function () {
   seaLevel = Number(slider.value);
@@ -181,14 +212,9 @@ function updateEnergy() {
     return;
   }
 
-  const calculatedLevel = calculateSeaLevel(
-    fossilEnergy,
-    solarEnergy,
-    windEnergy,
-    nuclearEnergy
-  );
+  userLevelMeters = calculateSeaLevel(fossilEnergy, solarEnergy, windEnergy, nuclearEnergy);
 
-  updateMapLevel(calculatedLevel);
+  displaySelectedLevel();
 }
 
 FFInput.addEventListener("input", updateEnergy);

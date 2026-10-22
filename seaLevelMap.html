@@ -35,6 +35,12 @@
           </a>
         </li>
         <li>
+          <a href="viz2.html" class="viz2"><img src="assets/Area-Chart.png"
+              title="stacked bar icons">
+            <p>Visualization 2</p>
+          </a>
+        </li>
+        <li>
           <a href="bibliography.html" class="bibliography_page">
             <img src="assets/free-opened-book-icon-3163-thumb.png" alt="Bibliography">
             <p>Bibliography</p>
@@ -44,6 +50,15 @@
 
     <main class="main-content">
       <div class="controls">
+        <div class="map-tabs" role="group" aria-label="Sea level source">
+          <button type="button" id="user-level-tab" aria-pressed="true">
+            Your Energy Settings
+          </button>
+
+          <button type="button" id="constant-level-tab" aria-pressed="false">
+            Reference Projection
+          </button>
+        </div>
         <label for="sea-level">
           Projected Water Elevation by 2100: <strong id="level-label">0 m</strong>
         </label>
