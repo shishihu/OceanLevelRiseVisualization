@@ -70,7 +70,7 @@ var json = {
                 "y": {
                     "field": "sea_level",
                     "type": "quantitative",
-                    "title": "Ocean Level Rise (inches)",
+                    "title": "Ocean Level Rise (total inches since 1880)",
                     "scale": { "zero": false },
                     "axis": {
                         "titleColor": "#85A9C5",
