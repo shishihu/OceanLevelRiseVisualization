@@ -94,8 +94,10 @@ ul li a img {
 }
 
 .body {
-    margin-left: 110px;
     padding: 32px 24px;
+    justify-content: center;
+    display: flex;
+    margin: auto;
 }
 
 .chart-page {
