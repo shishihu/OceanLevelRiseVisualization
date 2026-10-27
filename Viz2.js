@@ -4,7 +4,7 @@ var json = {
     "title": "Atmospheric CO₂ vs. Ocean Level Rise",
     "width": 500,
     "height": 500,
-
+    
     "layer": [
         {
             // Atmospheric CO₂ data
@@ -13,7 +13,9 @@ var json = {
                 "format": { "type": "csv" }
             },
             "transform": [
-                { "filter": "datum.year >= 1959" }
+                { "filter": "datum.year >= 1959" }, 
+                {"calculate": "datum.x - 4.36",
+                 "as": "rise_since_1959"}
             ],
             "mark": {
                 "type": "line",
@@ -119,7 +121,8 @@ var json = {
 
                 // Define the left and right edges of each year's strip
                 { "calculate": "datum.year - 0.5", "as": "yearStart" },
-                { "calculate": "datum.year + 0.5", "as": "yearEnd" }
+                { "calculate": "datum.year + 0.5", "as": "yearEnd" },
+                { "calculate": "datum.sea_level - 4.358", "as": "rise_since_1959" }
             ],
 
             // Almost invisible, but still able to detect mouse hovering
@@ -162,6 +165,12 @@ var json = {
                         "field": "sea_level",
                         "type": "quantitative",
                         "title": "Sea level rise (inches)",
+                        "format": ".2f"
+                    },
+                    {
+                        "field": "rise_since_1959",
+                        "type": "quantitative",
+                        "title": "Inches gained since 1959",
                         "format": ".2f"
                     }
                 ]
