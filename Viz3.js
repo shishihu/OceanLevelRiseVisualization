@@ -30,8 +30,8 @@ const json = {
             "as": "sourceLabel"
         }
     ],
-
-    "hconcat": [
+    //Weird trick to get 2 graphs next to each other
+    "hconcat": [ 
     {
         "title": "Logarithmic scale",
         "width": 350,
@@ -155,7 +155,16 @@ const json = {
     }
 ],
 
+    "background": "#ADC4ED",
+
     "spacing": 35,
+
+    "config": {
+        "view": {
+            "fill": "white",
+            "stroke": "#999"
+        }
+    },
 
     "resolve": {
         "scale": {
