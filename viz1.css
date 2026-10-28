@@ -24,11 +24,9 @@
     background-color: #eeafd2;
     background-blend-mode: lighten;
 }
-
-.header2 h1 {
+.header2 h1{
     text-align: center;
 }
-
 .side-nav {
     width: 110px;
     height: 100%;
