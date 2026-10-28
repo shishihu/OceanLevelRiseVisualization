@@ -56,13 +56,17 @@
     <main class="main-content">
       <div class="controls">
         <div class="map-tabs" role="group" aria-label="Sea level source">
-          <button type="button" id="user-level-tab" aria-pressed="true">
-            Your Energy Settings
-          </button>
+          <a href="seaLevelMap.html">
+            <button type="button" id="user-level-tab" aria-pressed="true">
+                Your Energy Settings
+            </button>
+          </a>
 
-          <button type="button" id="constant-level-tab" aria-pressed="false">
-            Reference Projection
-          </button>
+          <a href="seaLevelMap2.html" class="ref_map">
+            <button type="button" id="constant-level-tab" aria-pressed="false">
+              Reference Projection
+            </button>
+          </a>
         </div>
         <label for="sea-level">
           Projected Water Elevation by 2100: <strong id="level-label">0 m</strong>
