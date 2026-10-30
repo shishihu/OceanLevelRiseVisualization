@@ -4,7 +4,7 @@ var json = {
     "title": "Atmospheric CO₂ vs. Ocean Level Rise",
     "width": 500,
     "height": 500,
-    
+
     "layer": [
         {
             // Atmospheric CO₂ data
@@ -13,9 +13,11 @@ var json = {
                 "format": { "type": "csv" }
             },
             "transform": [
-                { "filter": "datum.year >= 1959" }, 
-                {"calculate": "datum.x - 4.36",
-                 "as": "rise_since_1959"}
+                { "filter": "datum.year >= 1959" },
+                {
+                    "calculate": "datum.x - 4.36",
+                    "as": "rise_since_1959"
+                }
             ],
             "mark": {
                 "type": "line",
@@ -82,7 +84,32 @@ var json = {
                 }
 
             }
-        }, 
+        },
+        {
+            // Vertical guide follows the nearest year under the mouse
+            "data": {
+                "url": "CSVFiles/CO2InAtmosphereByYearByPPM1959to2019.csv",
+                "format": {
+                    "type": "csv",
+                    "parse": { "year": "number" }
+                }
+            },
+            "transform": [
+                { "filter": "datum.year >= 1959" }
+            ],
+            "mark": {
+                "type": "rule",
+                "color": "#c387cc",
+                "strokeWidth": 1.5
+            },
+            "encoding": {
+                "x": { "field": "year", "type": "quantitative" },
+                "opacity": {
+                    "condition": { "param": "hoverYear", "empty": false, "value": 1 },
+                    "value": 0
+                }
+            }
+        },
         {
             // Start with the CO₂ file: one row per year
             "data": {
@@ -126,6 +153,19 @@ var json = {
             ],
 
             // Almost invisible, but still able to detect mouse hovering
+            "params": [
+                {
+                    "name": "hoverYear",
+                    "select": {
+                        "type": "point",
+                        "fields": ["year"],
+                        "nearest": true,
+                        "on": "mousemove",
+                        "clear": "mouseout"
+                    }
+                }
+            ],
+
             "mark": {
                 "type": "rect",
                 "opacity": 0.001,
@@ -176,7 +216,7 @@ var json = {
                 ]
             }
         }
-        
+
     ],
 
     "resolve": {
