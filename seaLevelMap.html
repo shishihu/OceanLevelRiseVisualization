@@ -88,25 +88,34 @@
       <details class="bottom-panel">
         <summary>Energy Production Settings</summary>
 
+        <p class="energy-budget">
+          Total energy production:
+          <strong id="energy-total"></strong> GWh
+        </p>
+
         <div class="energy-inputs">
           <label>
             Fossil Fuel (GWh)
-            <input type="number" id="fossil-energy" min="0" step="any" value="2666032">
+            <input type="range" id="fossil-energy" min="0" step="1" value="2666032">
+            <output id="fossil-value" for="fossil-energy"></output>
           </label>
 
           <label>
             Solar (GWh)
-            <input type="number" id="solar-energy" min="0" step="any" value="2901234">
+            <input type="range" id="solar-energy" min="0" step="1" value="2901234">
+            <output id="solar-value" for="solar-energy"></output>
           </label>
 
           <label>
             Wind (GWh)
-            <input type="number" id="wind-energy" min="0" step="any" value="1023481">
+            <input type="range" id="wind-energy" min="0" step="1" value="1023481">
+            <output id="wind-value" for="wind-energy"></output>
           </label>
 
           <label>
             Nuclear (GWh)
-            <input type="number" id="nuclear-energy" min="0" step="any" value="126855">
+            <input type="range" id="nuclear-energy" min="0" step="1" value="126855">
+            <output id="nuclear-value" for="nuclear-energy"></output>
           </label>
         </div>
       </details>

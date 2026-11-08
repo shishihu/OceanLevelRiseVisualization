@@ -114,7 +114,7 @@ const constantLevelTab = document.getElementById("constant-level-tab");
 
 //const referenceLevelMeters = 1.0; // Placeholder reference value in meters. Change this when additional data has been found.
 const referenceLevelMeters = calculateSeaLevel(19782427.5, 13188285, 13188285, 6594142.5) //some explanation for this number done in stuff document
-let selectedLevelSource = "user";
+let selectedLevelSource = document.body.dataset.levelSource || "user";
 let userLevelMeters = 0;
 
 // Display the value associated with the selected button.
@@ -194,33 +194,94 @@ function updateMapLevel(levelMeters) {
     });
   }
 }
+// Only initialize energy sliders on the user settings page.
+if (FFInput && SEInput && WEInput && NEInput) {
+  const TOTAL_ENERGY = 52_753_140;
 
-function updateEnergy() {
-  const fossilEnergy = FFInput.valueAsNumber;
-  const solarEnergy = SEInput.valueAsNumber;
-  const windEnergy = WEInput.valueAsNumber;
-  const nuclearEnergy = NEInput.valueAsNumber;
+  const energyInputs = [FFInput, SEInput, WEInput, NEInput];
+  const energyOutputs = [document.getElementById("fossil-value"), document.getElementById("solar-value"), document.getElementById("wind-value"), document.getElementById("nuclear-value")];
+  // Scale the HTML starting values to fill the total budget, while preserving their original proportions.
+  const startingValues = energyInputs.map(input => Number(input.defaultValue));
+  const startingTotal = startingValues.reduce((total, value) => total + value, 0);
 
-  const values = [
-    fossilEnergy,
-    solarEnergy,
-    windEnergy,
-    nuclearEnergy
-  ];
+  const energyValues = startingValues.map(value => Math.floor(value / startingTotal * TOTAL_ENERGY));
 
-  if (values.some(value => !Number.isFinite(value) || value < 0)) {
-    return;
+
+  // Assign any energy left over from rounding.
+  energyValues[0] += TOTAL_ENERGY - energyValues.reduce((total, value) => total + value, 0);
+
+  energyInputs.forEach(input => {
+    input.max = TOTAL_ENERGY;
+  });
+
+  document.getElementById("energy-total").textContent = TOTAL_ENERGY.toLocaleString();
+
+  function updateEnergyDisplay() {
+    energyInputs.forEach((input, index) => {
+      input.value = energyValues[index];
+
+      const percentage = energyValues[index] / TOTAL_ENERGY * 100;
+
+      energyOutputs[index].textContent =
+        `${energyValues[index].toLocaleString()} GWh ` +
+        `(${percentage.toFixed(1)}%)`;
+    });
+
+    userLevelMeters = calculateSeaLevel(...energyValues);
+
+    displaySelectedLevel();
   }
 
-  userLevelMeters = calculateSeaLevel(fossilEnergy, solarEnergy, windEnergy, nuclearEnergy);
+  function redistributeEnergy(changedIndex) {
+    const selectedValue = energyInputs[changedIndex].valueAsNumber;
+    const remainingEnergy = TOTAL_ENERGY - selectedValue;
 
-  displaySelectedLevel();
+    const otherIndices = energyValues
+      .map((value, index) => index)
+      .filter(index => index !== changedIndex);
+
+    const previousOtherTotal = otherIndices.reduce((total, index) => total + energyValues[index], 0);
+
+    const allocations = otherIndices.map(index => {
+      const proportion = previousOtherTotal > 0
+        ? energyValues[index] / previousOtherTotal
+        : 1 / otherIndices.length;
+
+      const exactValue = remainingEnergy * proportion;
+      const wholeValue = Math.floor(exactValue);
+
+      return {
+        index,
+        value: wholeValue,
+        fraction: exactValue - wholeValue
+      };
+    });
+
+    const leftover = remainingEnergy - allocations.reduce((total, allocation) => total + allocation.value, 0);
+
+    allocations.sort((a, b) => b.fraction - a.fraction);
+
+    for (let i = 0; i < leftover; i++) {
+      allocations[i].value++;
+    }
+
+    energyValues[changedIndex] = selectedValue;
+
+    allocations.forEach(allocation => {
+      energyValues[allocation.index] = allocation.value;
+    });
+
+    updateEnergyDisplay();
+  }
+
+  energyInputs.forEach((input, index) => {
+    input.addEventListener("input", function () {
+      redistributeEnergy(index);
+    });
+  });
+
+  updateEnergyDisplay();
 }
 
-FFInput.addEventListener("input", updateEnergy);
-SEInput.addEventListener("input", updateEnergy);
-WEInput.addEventListener("input", updateEnergy);
-NEInput.addEventListener("input", updateEnergy);
-updateEnergy(); //need to do this at beginning
-
-
+// Initialize the selected projection on either page.
+selectLevelSource(selectedLevelSource);

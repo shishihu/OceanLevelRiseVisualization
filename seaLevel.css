@@ -187,3 +187,20 @@ ul li a img {
     border-radius: 4px;
     background-color: #a8b6c2;
 }
+.energy-budget {
+  padding: 0 24px;
+}
+
+.energy-inputs input[type="range"] {
+  width: 100%;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  accent-color: #1769aa;
+  cursor: pointer;
+}
+
+.energy-inputs output {
+  font-weight: bold;
+  font-variant-numeric: tabular-nums;
+}
