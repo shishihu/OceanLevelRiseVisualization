@@ -24,21 +24,25 @@
     background-color: #eeafd2;
     background-blend-mode: lighten;
 }
-.header2 h1{
+
+.header2 h1 {
     text-align: center;
 }
+
 .header3 {
     width: 100%;
     min-height: 100vh;
     height: auto;
     background-position: center;
     background-size: cover;
-    background-color: #afc5ee;
+    background-color: lightyellow;
     background-blend-mode: lighten;
 }
-.header3 h1{
+
+.header3 h1 {
     text-align: center;
 }
+
 .side-nav {
     width: 110px;
     height: 100%;

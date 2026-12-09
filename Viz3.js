@@ -83,7 +83,7 @@ const json = {
         ]
     },
 
-    "background": "#ADC4ED",
+    "background": "lightyellow",
 
     "config": {
         "view": {
